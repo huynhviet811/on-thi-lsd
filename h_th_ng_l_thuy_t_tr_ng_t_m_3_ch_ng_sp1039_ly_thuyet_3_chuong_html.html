@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Lý thuyết Trọng tâm 3 Chương — SP1039 (ĐH Bách khoa TP.HCM)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #E2E8F0;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: #1E293B;
+        }
+        /* Trang tài liệu chuẩn khổ A4 mô phỏng Microsoft Word */
+        .word-page {
+            background: #FFFFFF;
+            max-width: 900px;
+            margin: 22px auto 60px;
+            padding: 44px 48px;
+            box-shadow: 0 12px 32px rgba(3, 43, 145, 0.12);
+            border-radius: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 15.5px;
+            line-height: 1.56;
+            color: #111827;
+        }
+        @media (max-width: 640px) {
+            .word-page {
+                padding: 20px 15px;
+                margin: 12px 8px 40px;
+            }
+        }
+        .doc-banner {
+            background-color: #032B91;
+            color: #FFFFFF;
+            padding: 20px 24px;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 18px;
+            border-bottom: 4px solid #FDE047;
+        }
+        .chapter-banner {
+            background-color: #032B91;
+            color: #FFFFFF;
+            padding: 13px 18px;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 16px;
+            border-bottom: 4px solid #FDE047;
+            scroll-margin-top: 120px;
+        }
+        .doc-legend {
+            background-color: #F0F7FF;
+            border: 1.5px solid #146CB8;
+            border-left: 6px solid #032B91;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+        }
+        .doc-section-title {
+            background-color: #146CB8;
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 7px 12px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            scroll-margin-top: 120px;
+        }
+        .doc-h3 {
+            color: #032B91;
+            font-weight: bold;
+            font-size: 15.5px;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #CBD5E1;
+            padding-bottom: 3px;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 14px;
+            font-size: 14.5px;
+        }
+        .doc-table th {
+            background-color: #EBF4FC;
+            color: #032B91;
+            font-weight: bold;
+            text-align: left;
+            padding: 8px 10px;
+            border: 1px solid #94A3B8;
+        }
+        .doc-table td {
+            padding: 8px 10px;
+            border: 1px solid #94A3B8;
+            vertical-align: top;
+        }
+        .doc-table tbody tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+        .doc-callout-red {
+            background-color: #FEF2F2;
+            border: 1.5px solid #DC2626;
+            border-left: 6px solid #DC2626;
+            padding: 10px 14px;
+            margin: 12px 0;
+        }
+        .doc-callout-amber {
+            background-color: #FFFBEB;
+            border: 1.5px solid #D97706;
+            border-left: 6px solid #D97706;
+            padding: 10px 14px;
+            margin: 12px 0;
+        }
+        .doc-callout-green {
+            background-color: #F0FDF4;
+            border: 1.5px solid #16A34A;
+            border-left: 6px solid #16A34A;
+            padding: 10px 14px;
+            margin: 12px 0;
+        }
+        .doc-summary-box {
+            background-color: #EBF4FC;
+            border: 1.5px solid #146CB8;
+            border-left: 6px solid #032B91;
+            padding: 11px 15px;
+            margin: 12px 0;
+        }
+        /* Hệ thống màu highlight chuẩn ôn thi */
+        .hl-yellow {
+            background-color: #FEF08A;
+            padding: 1px 3px;
+            font-weight: bold;
+            color: #111827;
+        }
+        .hl-cyan {
+            background-color: #CCFBF1;
+            color: #0F5132;
+            padding: 1px 4px;
+            font-weight: bold;
+        }
+        .txt-red {
+            color: #C00000;
+            font-weight: bold;
+        }
+        .doc-list {
+            margin: 5px 0 10px 22px;
+            list-style-type: disc;
+        }
+        .doc-list li {
+            margin-bottom: 5px;
+        }
+        .page-break-before {
+            page-break-before: always;
+            break-before: page;
+        }
+        /* Highlight kết quả tìm kiếm */
+        mark.search-hit {
+            background-color: #F97316;
+            color: #FFFFFF;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        @media print {
+            body { background: #FFFFFF !important; }
+            .no-print { display: none !important; }
+            .word-page {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         THANH CÔNG CỤ CỐ ĐỊNH: ĐIỀU HƯỚNG 3 CHƯƠNG, TÌM KIẾM & XUẤT WORD
+    ===================================================================== -->
+    <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Brand & Nút về Trang chủ -->
+            <div class="flex items-center gap-2.5">
+                <a href="index.html"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition shrink-0">
+                    ← Trang chủ
+                </a>
+                <div class="w-9 h-9 rounded-xl bg-[#032B91] text-white font-extrabold text-xs flex flex-col items-center justify-center leading-none shrink-0 shadow-sm">
+                    <span>BK</span>
+                    <span class="text-[7px] text-blue-200 mt-0.5">SP1039</span>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="text-sm font-extrabold text-[#032B91]">Hệ thống Lý thuyết 3 Chương</div>
+                    <div class="text-[11px] text-slate-500">21 trọng tâm + Bẫy thi HK231 • Xuất Word (.doc)</div>
+                </div>
+            </div>
+
+            <!-- Thanh tìm kiếm từ khóa nhanh -->
+            <div class="flex items-center gap-1.5 flex-1 max-w-xs">
+                <input id="search-input" type="text" placeholder="Tìm nhanh (VD: HNTW 8, 2011, 2045...)"
+                    class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#146CB8]">
+                <span id="search-count" class="text-[11px] font-bold text-slate-500 shrink-0 hidden"></span>
+                <button id="btn-clear-search" type="button" class="hidden px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600">✕</button>
+            </div>
+
+            <!-- Các nút Xuất Word / Copy / In PDF -->
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-download-word" type="button"
+                    class="px-3.5 py-1.5 rounded-xl bg-[#032B91] hover:bg-[#021f6b] text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    <span>Tải Word (.doc)</span>
+                </button>
+                <button id="btn-copy-word" type="button"
+                    class="px-3 py-1.5 rounded-xl bg-[#EBF4FC] hover:bg-blue-100 text-[#032B91] border border-blue-200 text-xs font-bold transition">
+                    Copy dán Word
+                </button>
+                <button id="btn-print-pdf" type="button"
+                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition">
+                    In / PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Thanh nhảy nhanh các Chương & Bảng Bẫy thi -->
+        <div class="border-t border-slate-100 bg-slate-50/90">
+            <div class="max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-2 overflow-x-auto text-xs font-bold">
+                <span class="text-slate-400 shrink-0">Mục lục nhanh:</span>
+                <a href="#chuong-1" class="px-2.5 py-0.5 rounded-lg bg-[#EBF4FC] text-[#032B91] hover:bg-blue-100 shrink-0">Chương I (1930–1945)</a>
+                <a href="#chuong-2" class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-800 hover:bg-sky-100 shrink-0">Chương II (1945–1975)</a>
+                <a href="#chuong-3" class="px-2.5 py-0.5 rounded-lg bg-purple-50 text-purple-800 hover:bg-purple-100 shrink-0">Chương III (1975–nay)</a>
+                <a href="#bang-bay-tong-hop" class="px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 shrink-0">⚡ Bảng Bẫy Thi 3 Chương</a>
+            </div>
+        </div>
+
+        <div id="toast-bar" class="hidden bg-emerald-600 text-white text-xs font-semibold text-center py-1.5 px-4">
+            Đã xử lý thành công!
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         NỘI DUNG CHÍNH TRỌN BỘ 3 CHƯƠNG (XUẤT TRỰC TIẾP RA MICROSOFT WORD)
+    ===================================================================== -->
+    <main id="word-export-content" class="word-page">
+
+        <!-- TRANG BÌA / BANNER TỔNG QUAN -->
+        <div class="doc-banner">
+            <div style="font-size: 12.5px; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.92;">
+                ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH &nbsp;•&nbsp; TRƯỜNG ĐẠI HỌC BÁCH KHOA
+            </div>
+            <div style="font-size: 12px; margin-top: 2px; opacity: 0.88;">
+                KHOA KHOA HỌC ỨNG DỤNG — BỘ MÔN LÝ LUẬN CHÍNH TRỊ
+            </div>
+            <div style="font-size: 20.5px; font-weight: bold; margin-top: 10px; text-transform: uppercase;">
+                HỆ THỐNG LÝ THUYẾT TRỌNG TÂM TRỌN BỘ 3 CHƯƠNG
+            </div>
+            <div style="font-size: 15px; font-weight: bold; margin-top: 4px; color: #FDE047;">
+                MÔN: LỊCH SỬ ĐẢNG CỘNG SẢN VIỆT NAM (SP1039)
+            </div>
+            <div style="font-size: 12px; margin-top: 7px; opacity: 0.92;">
+                Giảng viên phụ trách: Nguyễn Hữu Kỷ Tỵ &nbsp;|&nbsp; Đề cương: DCMH.SP1039 &nbsp;|&nbsp; Hình thức thi: Trắc nghiệm 40 câu / 50 phút
+            </div>
+        </div>
+
+        <!-- QUY ƯỚC MÀU HIGHLIGHT -->
+        <div class="doc-legend">
+            <div style="font-weight: bold; color: #032B91; margin-bottom: 5px; text-transform: uppercase; font-size: 14px;">
+                QUY ƯỚC MÀU HIGHLIGHT ÔN THI TRẮC NGHIỆM CHUẨN BÁCH KHOA
+            </div>
+            <ul class="doc-list" style="margin-bottom: 0; font-size: 14.5px;">
+                <li><span class="hl-yellow">Tô vàng (Highlight vàng)</span>: Từ khóa ăn điểm, cụm từ nguyên văn văn kiện (hay ra dạng điền khuyết), khẩu hiệu, phương châm và đặc trưng cốt lõi.</li>
+                <li><span class="hl-cyan">Tô xanh ngọc</span>: Mốc ngày/tháng/năm, tên Đại hội, Hội nghị Trung ương, Chỉ thị, Nghị quyết cần nhớ chính xác.</li>
+                <li><span class="txt-red">Chữ đỏ in đậm</span>: Các bẫy trắc nghiệm kinh điển trong đề thi thật HK231 và các điểm dễ đảo ngược giữa các giai đoạn.</li>
+            </ul>
+        </div>
+
+        <!-- =================================================================
+             CHƯƠNG I: 1930 – 1945 (7 TRỌNG TÂM)
+        ================================================================= -->
+        <div id="chuong-1" class="chapter-banner">
+            <div style="font-size: 13px; color: #FDE047; font-weight: bold; letter-spacing: 1px;">CHƯƠNG I (1930 – 1945)</div>
+            <div style="font-size: 17px; font-weight: bold; margin-top: 3px; text-transform: uppercase;">
+                ĐẢNG CỘNG SẢN VIỆT NAM RA ĐỜI VÀ LÃNH ĐẠO ĐẤU TRANH GIÀNH CHÍNH QUYỀN
+            </div>
+        </div>
+
+        <div class="doc-section-title">I.1. BỐI CẢNH LỊCH SỬ DƯỚI ÁCH CAI TRỊ CỦA PHÁP &amp; NHIỆM VỤ ĐẶT RA</div>
+
+        <div class="doc-h3">1. Bối cảnh quốc tế &amp; Chính sách cai trị của thực dân Pháp</div>
+        <ul class="doc-list">
+            <li><strong>Bối cảnh quốc tế:</strong> (1) <span class="hl-yellow">Chủ nghĩa tư bản chuyển sang giai đoạn đế quốc chủ nghĩa</span>; (2) <span class="hl-yellow">Chủ nghĩa Mác – Lênin hình thành và phát triển</span>; (3) <span class="hl-cyan">Cách mạng Tháng Mười Nga thành công (1917)</span> và sự ra đời của <span class="hl-cyan">Quốc tế Cộng sản (3/1919)</span> mở ra thời đại mới và cổ vũ phong trào giải phóng dân tộc thuộc địa.</li>
+            <li><strong>Chính sách cai trị của Pháp ở Việt Nam:</strong>
+                <br>• <em>Chính trị:</em> <span class="hl-yellow">Chính sách chuyên chế</span>, chia để trị (chia VN thành Bắc Kỳ, Trung Kỳ, Nam Kỳ), bóp nghẹt tự do dân chủ.
+                <br>• <em>Kinh tế:</em> <span class="hl-yellow">Chính sách độc quyền</span> (muối, rượu, thuốc phiện, ngân hàng, giao thông); khai thác thuộc địa lần 1 (<span class="hl-cyan">1897–1914</span>) và lần 2 (<span class="hl-cyan">1919–1929</span>).
+                <br>• <em>Văn hóa:</em> <span class="hl-yellow">Chính sách ngu dân, nô dịch</span> (mở nhà tù nhiều hơn trường học, đầu độc bằng rượu cồn và thuốc phiện).
+            </li>
+        </ul>
+
+        <div class="doc-h3">2. Biến đổi tính chất xã hội, phân hóa giai cấp &amp; Hai mâu thuẫn cơ bản</div>
+        <ul class="doc-list">
+            <li><strong>Tính chất xã hội:</strong> Chuyển từ xã hội phong kiến độc lập thành xã hội <span class="hl-yellow">thuộc địa nửa phong kiến</span> (tính chất bao trùm đầu thế kỷ XX là <span class="hl-yellow">thuộc địa</span>).</li>
+            <li><span class="txt-red">Lưu ý đề thi HK231:</span> Trước Chiến tranh thế giới thứ nhất (<span class="hl-cyan">1914</span>), xã hội VN có 3 giai cấp: <span class="hl-yellow">Địa chủ, nông dân và công nhân</span> (giai cấp công nhân ra đời ngay từ cuộc khai thác thuộc địa lần thứ nhất 1897–1914, trước giai cấp tư sản dân tộc).</li>
+        </ul>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Giai cấp / Tầng lớp</th>
+                    <th style="width: 32%;">Nguồn gốc &amp; Phân hóa</th>
+                    <th style="width: 50%;">Vị trí &amp; Thái độ chính trị</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Địa chủ</strong></td>
+                    <td>Giai cấp cũ: <span class="txt-red">Đại địa chủ</span> &amp; Địa chủ vừa, nhỏ.</td>
+                    <td>Đại địa chủ cấu kết Pháp → <span class="txt-red">đối tượng CM</span>. Địa chủ vừa, nhỏ có tinh thần yêu nước nhất định → có thể trung lập/lôi kéo.</td>
+                </tr>
+                <tr>
+                    <td><strong>Nông dân</strong></td>
+                    <td>Giai cấp cũ, chiếm <span class="hl-yellow">~90% dân số</span>.</td>
+                    <td>Bị áp bức nặng nề nhất → <span class="hl-yellow">lực lượng đông đảo nhất</span>, đồng minh tin cậy của công nhân.</td>
+                </tr>
+                <tr>
+                    <td><strong>Công nhân</strong></td>
+                    <td><span class="hl-yellow">Giai cấp mới</span> (ra đời từ KTĐ lần 1).</td>
+                    <td>Chịu 3 tầng áp bức, ra đời trước TSDT, gắn bó với nông dân → <span class="hl-yellow">tiên tiến nhất, giữ sứ mệnh lãnh đạo CM</span>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tư sản</strong></td>
+                    <td><span class="hl-yellow">Giai cấp mới</span>: <span class="txt-red">Mại bản</span> &amp; Dân tộc.</td>
+                    <td>Tư sản mại bản là tay sai Pháp (<span class="txt-red">đối tượng CM</span>). Tư sản dân tộc trong quan hệ với Pháp là <span class="hl-yellow">giai cấp bị thống trị</span>, có tinh thần yêu nước nhưng dễ dao động.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tiểu tư sản</strong></td>
+                    <td><span class="hl-yellow">Giai cấp mới</span> (trí thức, HS–SV...).</td>
+                    <td>Nhạy cảm chính trị, yêu nước sôi nổi → đồng minh quan trọng của cách mạng.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="doc-callout-amber">
+            <strong style="color:#92400E;">HAI MÂU THUẪN CƠ BẢN &amp; NHIỆM VỤ HÀNG ĐẦU:</strong><br>
+            1. <strong>Mâu thuẫn giai cấp:</strong> Nông dân vs Địa chủ phong kiến → Đánh đổ phong kiến, giành ruộng đất cho dân cày.<br>
+            2. <span class="txt-red">Mâu thuẫn CHỦ YẾU, GAY GẮT NHẤT:</span> <span class="hl-yellow">Toàn thể dân tộc Việt Nam vs Thực dân Pháp xâm lược</span> → Nhiệm vụ HÀNG ĐẦU: <span class="hl-yellow">Giải phóng dân tộc, giành độc lập</span>.
+        </div>
+
+        <div class="doc-section-title">I.2. CÁC PHONG TRÀO YÊU NƯỚC TRƯỚC NĂM 1930 &amp; NGUYÊN NHÂN THẤT BẠI</div>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 19%;">Khuynh hướng</th>
+                    <th style="width: 39%;">Phong trào / Xu hướng tiêu biểu</th>
+                    <th style="width: 42%;">Đặc điểm &amp; Nguyên nhân thất bại</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Phong kiến</strong><br>(<span class="hl-cyan">Cuối TK XIX</span>)</td>
+                    <td>• <span class="hl-yellow">Phong trào Cần Vương</span> (1885–1896, sĩ phu yêu nước lãnh đạo)<br>• <span class="hl-yellow">Khởi nghĩa Yên Thế</span> (1884–1913, Hoàng Hoa Thám – xuất thân nông dân lãnh đạo)</td>
+                    <td><span class="txt-red">Bẫy HK231:</span> Khác nhau giữa Yên Thế và Cần Vương là về <span class="hl-yellow">xuất thân của người lãnh đạo</span>. Ý thức hệ phong kiến đã lỗi thời; Yên Thế mang tính tự phát nông dân.</td>
+                </tr>
+                <tr>
+                    <td><strong>Dân chủ tư sản</strong><br>(<span class="hl-cyan">Đầu TK XX–1930</span>)</td>
+                    <td>• <span class="hl-yellow">Bạo động</span> (Phan Bội Châu – Đông Du, cầu viện Nhật)<br>• <span class="hl-yellow">Cải cách</span> (Phan Châu Trinh – Duy Tân, dựa Pháp)<br>• Việt Nam Quốc dân Đảng (Khởi nghĩa Yên Bái 2/1930)</td>
+                    <td>Tư sản dân tộc nhỏ yếu, phụ thuộc ngoại viện hoặc ảo tưởng cải cách; tổ chức lỏng lẻo, thiếu cơ sở quần chúng rộng rãi.</td>
+                </tr>
+            </tbody>
+        </table>
+        <ul class="doc-list">
+            <li><strong>Nguyên nhân thất bại chung:</strong> Các phong trào diễn ra liên tục, anh dũng nhưng đều thất bại do <span class="hl-yellow">thiếu đường lối chính trị đúng đắn</span> và <span class="hl-yellow">thiếu giai cấp tiên tiến lãnh đạo</span> → Cách mạng VN rơi vào <span class="hl-yellow">khủng hoảng sâu sắc về đường lối cứu nước và giai cấp lãnh đạo</span>.</li>
+        </ul>
+
+        <div class="doc-section-title">I.3. VAI TRÒ CỦA NGUYỄN ÁI QUỐC, CƯƠNG LĨNH ĐẦU TIÊN (2/1930) &amp; GIÁ TRỊ RA ĐỜI ĐẢNG</div>
+        <ul class="doc-list">
+            <li><strong>Tìm đường cứu nước:</strong> <span class="hl-cyan">5/6/1911</span> rời bến cảng Nhà Rồng sang phương Tây; <span class="hl-cyan">6/1919</span> gửi <em>Yêu sách của nhân dân An Nam</em> đến Hội nghị Vécxai đòi <span class="hl-yellow">các quyền tự do dân chủ</span>; <span class="hl-cyan">7/1920</span> đọc <em>Sơ thảo Luận cương Lênin</em> → chọn con đường <span class="hl-yellow">cách mạng vô sản</span> (<span class="txt-red">mở đường giải quyết khủng hoảng về đường lối cứu nước</span>); <span class="hl-cyan">12/1920</span> dự Đại hội Tua sáng lập ĐCS Pháp → <span class="hl-yellow">người cộng sản đầu tiên của VN</span>.</li>
+            <li><strong>Chuẩn bị chính trị, tư tưởng:</strong> Sách, báo (<em>Người cùng khổ</em> 1922, <em>Bản án chế độ thực dân Pháp</em> 1925, báo <em>Thanh niên</em> 21/6/1925, <span class="hl-yellow">Đường Kách mệnh</span> 1927) nhằm 2 mục đích: <span class="hl-yellow">(1) Tố cáo tội ác Pháp; (2) Tuyên truyền CN Mác – Lênin vào VN</span>. Câu trích kinh điển: <em>"Đảng có vững cách mệnh mới thành công, cũng như người cầm lái có vững thì thuyền mới chạy"</em>.</li>
+            <li><strong>Chuẩn bị tổ chức:</strong> <span class="hl-cyan">6/1925</span> lập <span class="hl-yellow">Hội Việt Nam Cách mạng Thanh niên</span> (hạt nhân là <span class="hl-yellow">Cộng sản đoàn</span>), mở lớp huấn luyện ở Quảng Châu, phong trào <em>Vô sản hóa</em> (1928).</li>
+            <li><strong>Hội nghị hợp nhất (<span class="hl-cyan">6/1 – 7/2/1930</span> tại Hương Cảng):</strong> Hợp nhất các tổ chức cộng sản (1929: ĐDCSĐ 6/1929, ANCSĐ 8/1929, ĐDCSLĐ 9/1929) thành <span class="hl-yellow">Đảng Cộng sản Việt Nam</span>; thông qua <span class="hl-yellow">Cương lĩnh chính trị đầu tiên</span> (Chánh cương vắn tắt, Sách lược vắn tắt, Chương trình tóm tắt).</li>
+            <li><strong>Nội dung cốt lõi Cương lĩnh 2/1930:</strong>
+                <br>• <em>Phương hướng:</em> Làm <span class="hl-yellow">tư sản dân quyền cách mạng</span> (được hiểu là <span class="hl-yellow">chống đế quốc và chống phong kiến</span>) và <span class="hl-yellow">thổ địa cách mạng để đi tới xã hội cộng sản</span>.
+                <br>• <em>Nhiệm vụ:</em> Đánh đổ đế quốc Pháp và phong kiến, làm cho nước Nam hoàn toàn độc lập, dựng ra <span class="hl-yellow">Chính phủ công nông binh</span>; <span class="hl-yellow">đặt giải phóng dân tộc lên hàng đầu</span>.
+                <br>• <em>Lực lượng:</em> <span class="hl-yellow">Toàn dân tộc Việt Nam</span> (công – nông là gốc; lôi kéo tiểu tư sản, trí thức, trung nông; lợi dụng/trung lập phú nông, trung tiểu địa chủ, tư bản An Nam).
+                <br>• <em>Lãnh đạo &amp; Quốc tế:</em> ĐCSVN lãnh đạo; là bộ phận của cách mạng thế giới.
+            </li>
+            <li><strong>Quy luật &amp; Giá trị ra đời Đảng:</strong> Kết hợp <span class="hl-yellow">3 yếu tố: CN Mác – Lênin + Phong trào công nhân + Phong trào yêu nước VN</span> → <span class="hl-yellow">Chấm dứt khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo</span>, khẳng định vai trò lãnh đạo duy nhất của ĐCSVN, nhân tố hàng đầu quyết định mọi thắng lợi.</li>
+        </ul>
+
+        <div class="doc-section-title">I.4. CAO TRÀO 1930–1931 &amp; SO SÁNH CƯƠNG LĨNH (2/1930) VỚI LUẬN CƯƠNG (10/1930)</div>
+        <ul class="doc-list">
+            <li><strong>Cao trào 1930–1931:</strong> Đỉnh cao là <span class="hl-yellow">Xô viết Nghệ – Tĩnh</span>.</li>
+            <li><strong>HNTW lần thứ nhất (<span class="hl-cyan">10/1930</span> tại Hương Cảng):</strong> Đổi tên thành <span class="hl-yellow">Đảng Cộng sản Đông Dương</span>; thông qua <span class="hl-yellow">Luận cương chính trị</span> (Trần Phú soạn), Điều lệ Đảng và NQ về nhiệm vụ cần kíp; cử <span class="hl-yellow">Trần Phú làm Tổng Bí thư đầu tiên</span>.</li>
+        </ul>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Tiêu chí so sánh</th>
+                    <th style="width: 39%;">Cương lĩnh đầu tiên (2/1930)</th>
+                    <th style="width: 39%;">Luận cương chính trị (10/1930)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tương đồng (Ưu điểm)</strong></td>
+                    <td colspan="2">Thống nhất về phương hướng chiến lược (CM tư sản dân quyền tiến thẳng lên CNXH), vai trò lãnh đạo của Đảng, phương pháp bạo lực cách mạng và đoàn kết quốc tế.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mâu thuẫn &amp; Nhiệm vụ</strong></td>
+                    <td>Xác định đúng mâu thuẫn dân tộc → <span class="hl-yellow">đặt giải phóng dân tộc lên hàng đầu</span>.</td>
+                    <td><span class="txt-red">Mâu thuẫn trong Luận cương:</span> giữa <span class="hl-yellow">thợ thuyền, dân cày, các phần tử lao khổ với địa chủ PK, tư bản và đế quốc</span>; nặng đấu tranh giai cấp, coi CM ruộng đất là "cái cốt".</td>
+                </tr>
+                <tr>
+                    <td><strong>Lực lượng cách mạng</strong></td>
+                    <td>Đoàn kết rộng rãi <span class="hl-yellow">toàn dân tộc Việt Nam</span>.</td>
+                    <td><span class="txt-red">Không chủ trương tập hợp lực lượng toàn dân tộc</span> (chỉ thấy công – nông; đánh giá sai tiểu tư sản, tư sản dân tộc, địa chủ vừa &amp; nhỏ).</td>
+                </tr>
+                <tr>
+                    <td><strong>Nguyên nhân hạn chế</strong></td>
+                    <td>—</td>
+                    <td>Chưa nắm vững đặc điểm xã hội thuộc địa và <span class="hl-yellow">chịu ảnh hưởng khuynh hướng "tả khuynh" của Quốc tế Cộng sản</span>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="doc-section-title">I.5. HOÀN CHỈNH ĐƯỜNG LỐI GIẢI PHÓNG DÂN TỘC (1932–1945) &amp; CÁCH MẠNG THÁNG TÁM</div>
+        <ul class="doc-list">
+            <li><span class="hl-cyan">Chương trình hành động (6/1932)</span> &amp; <span class="hl-cyan">Đại hội I (3/1935, Ma Cao, Lê Hồng Phong TBT)</span>: Khôi phục hệ thống tổ chức Đảng và phong trào sau khủng bố trắng.</li>
+            <li><strong>Phong trào dân chủ 1936–1939:</strong> Điều kiện quốc tế là <span class="hl-cyan">ĐH VII QTCS (7/1935)</span> và <span class="hl-yellow">Chính phủ Mặt trận Nhân dân Pháp thắng cử 1936 ban hành nhiều chính sách tự do dân chủ</span> (điều kiện trực tiếp tạo khả năng đấu tranh công khai hợp pháp).
+                <br>• <span class="hl-cyan">HNTW Thượng Hải (26/7/1936)</span>: Khác giai đoạn 1930–1935 ở <span class="hl-yellow">mục tiêu đấu tranh trước mắt</span> (chống phát xít, chống chiến tranh đế quốc, chống phản động thuộc địa và tay sai; đòi <span class="hl-yellow">tự do, dân chủ, cơm áo, hòa bình</span>); lập <span class="hl-yellow">Mặt trận Nhân dân phản đế</span> (3/1938 đổi thành MT Dân chủ ĐD); kết hợp <span class="hl-yellow">công khai, nửa công khai, hợp pháp, nửa hợp pháp với bí mật, bất hợp pháp</span>.
+                <br>• <span class="hl-cyan">Chung quanh vấn đề chiến sách mới (10/1936)</span>: Khẳng định dân tộc giải phóng <span class="hl-yellow">không nhất định phải kết hợp chặt chẽ với CM điền địa</span>, có thể tập trung chống đế quốc trước → bước đầu khắc phục hạn chế Luận cương 10/1930.
+                <br>• <span class="hl-cyan">Tự chỉ trích (1939)</span> của Tổng Bí thư <span class="hl-yellow">Nguyễn Văn Cừ</span>: Phê bình sai lầm, rút bài học lãnh đạo.
+            </li>
+            <li><strong>Chuyển hướng chiến lược 1939–1941</strong> (CTTG II 9/1939; <span class="hl-cyan">22/9/1940</span> Nhật vào VN, <span class="hl-cyan">23/9/1940</span> Pháp đầu hàng Nhật → <em>"một cổ hai tròng"</em>; <span class="hl-cyan">6/1941</span> Đức đánh Liên Xô):
+                <br>• <span class="hl-cyan">HNTW 6 (11/1939, Bà Điểm)</span>: <span class="hl-yellow">Mở đầu chuyển hướng</span>, đặt GPDT lên hàng đầu, lập MT Thống nhất dân tộc phản đế ĐD, lập <span class="txt-red">Chính quyền Cộng hòa dân chủ toàn Đông Dương</span>.
+                <br>• <span class="hl-cyan">HNTW 7 (11/1940, Đình Bảng)</span>: Kẻ thù chính là phát xít Pháp – Nhật; duy trì du kích Bắc Sơn, hoãn KN Nam Kỳ.
+                <br>• <span class="hl-cyan">HNTW 8 (5/1941, Pác Bó – NAQ chủ trì)</span>: <span class="hl-yellow">Hoàn chỉnh đường lối GPDT</span> — chỉ giải quyết một vấn đề cần kíp là <span class="hl-yellow">"dân tộc giải phóng"</span>; tạm gác khẩu hiệu đánh đổ địa chủ chia ruộng đất → thay bằng <span class="hl-yellow">tịch thu ruộng đất của đế quốc và Việt gian chia cho dân cày nghèo</span>; giải quyết trong khuôn khổ <span class="txt-red">từng nước ở Đông Dương</span> → lập <span class="hl-yellow">Mặt trận Việt Minh (19/5/1941)</span>; thành lập <span class="hl-yellow">Nước Việt Nam Dân chủ Cộng hòa</span> ("của chung toàn thể dân tộc"); phương pháp: <span class="hl-yellow">đi từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa</span>.
+            </li>
+            <li><strong>Chỉ thị <span class="hl-yellow">"Nhật – Pháp bắn nhau và hành động của chúng ta"</span> (<span class="hl-cyan">12/3/1945</span>):</strong> Ra đời sau đêm <span class="hl-cyan">9/3/1945</span> Nhật đảo chính Pháp. Xác định: thời cơ khởi nghĩa <span class="txt-red">chưa chín muồi</span>; kẻ thù chính, cụ thể, trước mắt, duy nhất là <span class="hl-yellow">phát xít Nhật</span>; phát động <span class="hl-yellow">cao trào kháng Nhật, cứu nước</span> ("Phá kho thóc, giải quyết nạn đói"); phương châm chiến tranh du kích, giải phóng từng vùng, mở rộng căn cứ địa; dự kiến thời cơ khi Đồng minh vào hoặc Nhật đầu hàng.</li>
+            <li><strong>Tổng khởi nghĩa Tháng Tám 1945:</strong> <span class="hl-cyan">15/4/1945</span> HN Quân sự Bắc Kỳ (thống nhất thành <span class="hl-yellow">Việt Nam Giải phóng quân</span>, chiến khu Cao–Bắc–Lạng–Hà–Tuyên–Thái); <span class="hl-cyan">14–15/8/1945</span> Hội nghị toàn quốc Tân Trào (giành chính quyền trước khi quân Đồng minh vào ĐD; 3 nguyên tắc: <span class="hl-yellow">tập trung, thống nhất và kịp thời</span>); mốc vàng: <span class="hl-cyan">14/8</span> Phía Bắc → <span class="hl-yellow">Hà Nội (<span class="hl-cyan">19/8</span>)</span> → <span class="hl-yellow">Huế (<span class="hl-cyan">23/8</span>)</span> → <span class="hl-yellow">Sài Gòn (<span class="hl-cyan">25/8</span>)</span> → Bảo Đại thoái vị (<span class="hl-cyan">30/8</span>) → <span class="hl-yellow">Tuyên ngôn Độc lập (<span class="hl-cyan">2/9/1945</span>)</span>.</li>
+            <li><strong>Tính chất &amp; 4 bài học CMT8:</strong> Cuộc <span class="hl-yellow">CM giải phóng dân tộc mang tính chất dân chủ mới</span>; 4 bài học: giương cao ngọn cờ GPDT; đại đoàn kết trên nền tảng công – nông; bạo lực CM, khởi nghĩa từng phần tiến lên tổng khởi nghĩa; xây dựng Đảng vững mạnh và nắm bắt đúng thời cơ.</li>
+        </ul>
+
+        <!-- =================================================================
+             CHƯƠNG II: 1945 – 1975 (7 TRỌNG TÂM)
+        ================================================================= -->
+        <div id="chuong-2" class="chapter-banner page-break-before">
+            <div style="font-size: 13px; color: #FDE047; font-weight: bold; letter-spacing: 1px;">CHƯƠNG II (1945 – 1975)</div>
+            <div style="font-size: 17px; font-weight: bold; margin-top: 3px; text-transform: uppercase;">
+                ĐẢNG LÃNH ĐẠO HAI CUỘC KHÁNG CHIẾN CHỐNG NGOẠI XÂM, HOÀN THÀNH GIẢI PHÓNG DÂN TỘC, THỐNG NHẤT ĐẤT NƯỚC
+            </div>
+        </div>
+
+        <div class="doc-section-title">II.1. BỐI CẢNH SAU CMT8 &amp; XÂY DỰNG, BẢO VỆ CHÍNH QUYỀN (1945–1946)</div>
+        <ul class="doc-list">
+            <li><strong>Thuận lợi cơ bản:</strong> <span class="hl-yellow">Đảng, Chính quyền và Chủ tịch Hồ Chí Minh giành được uy tín trong tuyệt đại đa số quần chúng</span>.</li>
+            <li><strong>Khó khăn ("ngàn cân treo sợi tóc"):</strong> Giặc đói, giặc dốt (<span class="hl-yellow">&gt;90% mù chữ</span>), ngân khố trống rỗng; chưa nước nào công nhận ngoại giao; phía Bắc VT 16 có <span class="hl-yellow">20 vạn quân Tưởng</span> (+ Việt Quốc, Việt Cách), phía Nam VT 16 có <span class="hl-yellow">quân Anh</span> giúp Pháp nổ súng ở Nam Bộ (<span class="hl-cyan">23/9/1945</span>).</li>
+            <li><strong>Chỉ thị <span class="hl-yellow">"Kháng chiến kiến quốc"</span> (<span class="hl-cyan">25/11/1945</span>):</strong>
+                <br>• Khẩu hiệu: <span class="hl-yellow">"Dân tộc trên hết, Tổ quốc trên hết"</span>; kẻ thù chính: <span class="hl-yellow">Thực dân Pháp xâm lược</span>.
+                <br>• <strong>4 nhiệm vụ cấp bách:</strong> (1) <span class="hl-yellow">Củng cố chính quyền</span> (quan trọng nhất); (2) Chống thực dân Pháp; (3) Bài trừ nội phản; (4) Cải thiện đời sống nhân dân.
+                <br>• Biện pháp tiêu biểu: Tổng tuyển cử Quốc hội khóa I (<span class="hl-cyan">6/1/1946</span>), Hiến pháp 1946, <span class="hl-yellow">Bình dân học vụ</span>, Tuần lễ vàng; tuyên bố "tự giải tán" Đảng (<span class="hl-cyan">11/11/1945</span>) thực chất <span class="hl-yellow">rút vào hoạt động bí mật</span>.
+            </li>
+            <li><strong>Sách lược ngoại giao "hòa để tiến" (1945–1946):</strong>
+                <br>• <span class="hl-cyan">9/1945 – trước 6/3/1946:</span> <span class="hl-yellow">Hòa với quân Tưởng, đánh Pháp ở miền Nam</span> (nhường 70 ghế Quốc hội không qua bầu cử).
+                <br>• Bước ngoặt <span class="hl-cyan">Hiệp định Trùng Khánh (28/2/1946)</span>: Pháp &amp; Tưởng thỏa hiệp nhằm <span class="hl-yellow">vừa chống CM Trung Quốc, vừa chống CM Việt Nam</span> (cho Pháp ra Bắc thay Tưởng).
+                <br>• <span class="hl-cyan">6/3/1946 – 12/1946:</span> <span class="hl-yellow">Hòa với Pháp</span> (<span class="hl-cyan">Hiệp định Sơ bộ 6/3/1946</span> &amp; <span class="hl-cyan">Tạm ước 14/9/1946</span>) nhằm <span class="hl-yellow">mượn tay Pháp đẩy nhanh 20 vạn quân Tưởng về nước</span> và tranh thủ thời gian chuẩn bị kháng chiến.
+            </li>
+        </ul>
+
+        <div class="doc-section-title">II.2. NGUYÊN NHÂN PHÁT ĐỘNG &amp; ĐƯỜNG LỐI KHÁNG CHIẾN CHỐNG PHÁP (12/1946)</div>
+        <ul class="doc-list">
+            <li><strong>Nguyên nhân trực tiếp:</strong> Pháp bội ước, đánh Hải Phòng – Lạng Sơn (<span class="hl-cyan">20/11/1946</span>), thảm sát Hàng Bún – Yên Ninh (<span class="hl-cyan">17/12/1946</span>), và <span class="hl-cyan">đêm 18/12/1946</span> <span class="hl-yellow">gửi tối hậu thư đòi tước khí giới tự vệ và chiếm Sở Công an Hà Nội</span> → Đêm <span class="hl-cyan">19/12/1946</span>, Chủ tịch Hồ Chí Minh ra <span class="hl-yellow">Lời kêu gọi toàn quốc kháng chiến</span>.</li>
+            <li><strong>5 văn kiện hình thành đường lối:</strong> Chỉ thị <em>Kháng chiến kiến quốc</em> (<span class="hl-cyan">25/11/1945</span>); HN Quân sự toàn quốc lần 1 (<span class="hl-cyan">19/10/1946</span>); Chỉ thị <span class="hl-yellow">Toàn dân kháng chiến</span> (<span class="hl-cyan">12/12/1946</span>); <span class="hl-yellow">Lời kêu gọi toàn quốc kháng chiến</span> (<span class="hl-cyan">19/12/1946</span>); tác phẩm <span class="hl-yellow">Kháng chiến nhất định thắng lợi</span> của Trường Chinh (<span class="hl-cyan">1947</span>).</li>
+            <li><strong>4 nội dung đường lối:</strong> (1) Mục đích: đánh Pháp giành độc lập, thống nhất; (2) Tính chất: <span class="hl-yellow">dân tộc giải phóng và dân chủ mới</span>; (3) Phương châm: <span class="hl-yellow">Toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính</span> (<em>dựa vào sức mình là chính</em> = <span class="hl-yellow">phát huy cao độ mọi nỗ lực chủ quan</span>); (4) Triển vọng: nhất định thắng lợi.</li>
+            <li><strong>Các mốc lớn 1946–1950:</strong> Chiến đấu đô thị phía Bắc VT 16 (60 ngày đêm Hà Nội) có tác dụng <span class="hl-yellow">tạo điều kiện cho cả nước đi vào cuộc kháng chiến lâu dài</span>; <span class="hl-cyan">Việt Bắc Thu – Đông 1947</span> (đập tan đánh nhanh thắng nhanh); <span class="hl-cyan">Biên giới Thu – Đông 1950</span> (khai thông quốc tế, giành chủ động Bắc Bộ).</li>
+        </ul>
+
+        <div class="doc-section-title">II.3. ĐẠI HỘI II &amp; CHÍNH CƯƠNG ĐẢNG LAO ĐỘNG VIỆT NAM (2/1951)</div>
+        <ul class="doc-list">
+            <li><strong>Đại hội II ("Đại hội Kháng chiến"):</strong> Họp <span class="hl-cyan">11–19/2/1951</span> tại <span class="hl-yellow">Vinh Quang, Chiêm Hóa, Tuyên Quang</span>; đưa Đảng ra công khai tên <span class="hl-yellow">Đảng Lao động Việt Nam</span> (tách 3 Đảng riêng ở 3 nước ĐD); thông qua <span class="hl-yellow">Chính cương Đảng Lao động Việt Nam</span> (từ Báo cáo của Trường Chinh).</li>
+        </ul>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 24%;">Tiêu chí</th>
+                    <th style="width: 34%;">Cương lĩnh 1930</th>
+                    <th style="width: 42%;">Điểm bổ sung, phát triển ở Chính cương (2/1951)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tính chất xã hội</strong></td>
+                    <td>Thuộc địa nửa phong kiến.</td>
+                    <td><span class="hl-yellow">Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến</span> (mâu thuẫn chủ yếu: DCND vs thuộc địa).</td>
+                </tr>
+                <tr>
+                    <td><strong>Đối tượng CM</strong></td>
+                    <td>Đế quốc Pháp &amp; phong kiến.</td>
+                    <td>Đối tượng chính: đế quốc Pháp &amp; <span class="hl-yellow">bọn can thiệp Mỹ</span>; phụ: phong kiến phản động.</td>
+                </tr>
+                <tr>
+                    <td><strong>Nhiệm vụ cơ bản</strong></td>
+                    <td>Đánh đế quốc &amp; phong kiến.</td>
+                    <td>3 nhiệm vụ: đánh đuổi đế quốc giành độc lập thống nhất; <span class="hl-yellow">xóa bỏ di tích phong kiến &amp; nửa PK, làm người cày có ruộng</span>; phát triển DCND gây cơ sở CNXH.</td>
+                </tr>
+                <tr>
+                    <td><strong>Động lực &amp; Lộ trình</strong></td>
+                    <td>CM tư sản dân quyền; nền tảng công–nông.</td>
+                    <td><span class="hl-yellow">CM dân tộc dân chủ nhân dân</span>; nền tảng <span class="hl-yellow">công nhân, nông dân và lao động trí óc</span>; vạch rõ <span class="hl-yellow">3 giai đoạn</span> lên CNXH.</td>
+                </tr>
+            </tbody>
+        </table>
+        <ul class="doc-list">
+            <li><strong>Kết thúc kháng chiến chống Pháp (1954):</strong> Thắng lợi <span class="hl-yellow">Điện Biên Phủ (<span class="hl-cyan">7/5/1954</span>)</span> → Ký <span class="hl-cyan">Hiệp định Giơnevơ (21/7/1954)</span> → Tiếp quản Thủ đô Hà Nội (<span class="hl-cyan">10/10/1954</span>).</li>
+        </ul>
+
+        <div class="doc-section-title">II.4. BỐI CẢNH SAU GIƠNEVƠ (1954), TIẾN TRÌNH 1954–1959 &amp; NGHỊ QUYẾT TW 15</div>
+        <ul class="doc-list">
+            <li><strong>Bối cảnh sau 7/1954:</strong> Quốc tế: Mỹ là siêu cường, Chiến tranh lạnh, <span class="txt-red">xuất hiện bất đồng trong các nước XHCN</span>. Trong nước: <span class="hl-yellow">đất nước tạm chia làm 2 miền (chưa được thống nhất)</span> ở vĩ tuyến 17 → một Đảng đồng thời lãnh đạo hai chiến lược CM khác nhau ở hai miền.</li>
+        </ul>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Tiến trình 1954 – 1959</th>
+                    <th style="width: 70%;">Bước chuyển từ đấu tranh hòa bình sang bạo lực cách mạng</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 6 khóa II (17/7/1954)</span></td>
+                    <td>Xác định <span class="hl-yellow">đế quốc Mỹ là kẻ thù chính</span> của nhân dân Việt Nam.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HN Bộ Chính trị (9/1954)</span></td>
+                    <td>Chuyển chiến tranh → hòa bình, nông thôn → thành thị, phân tán → tập trung; chỉ đạo CM miền Nam <span class="hl-yellow">chuyển từ đấu tranh vũ trang sang đấu tranh chính trị</span>.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 7 (3/1955) &amp; 8 (8/1955)</span></td>
+                    <td>Củng cố miền Bắc; giữ vững và đẩy mạnh đấu tranh chính trị ở miền Nam.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">8/1956</span> &amp; <span class="hl-cyan">HNTW 13 (12/1957)</span></td>
+                    <td>Dự thảo <em>Đường lối CM miền Nam</em> (Lê Duẩn, 8/1956) khẳng định <span class="hl-yellow">bạo lực cách mạng</span>; HNTW 13 tiếp tục củng cố miền Bắc lên CNXH &amp; đấu tranh hòa bình thống nhất.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 15 (1/1959)</span><br><span class="txt-red">(BƯỚC NGOẶT!)</span></td>
+                    <td><span class="hl-yellow">Đưa cách mạng miền Nam tiến lên bằng con đường bạo lực cách mạng / khởi nghĩa giành chính quyền</span> (lấy lực lượng chính trị quần chúng là chủ yếu kết hợp lực lượng vũ trang) → <span class="hl-yellow">Chuyển từ giữ gìn lực lượng sang thế tiến công</span>, bùng nổ <span class="hl-yellow">Đồng khởi (1959–1960)</span> &amp; lập MTDTGPMNVN (<span class="hl-cyan">20/12/1960</span>).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="doc-section-title">II.5. ĐẠI HỘI III (9/1960) &amp; ĐƯỜNG LỐI KHÁNG CHIẾN CHỐNG MỸ, CỨU NƯỚC (1965–1975)</div>
+        <div class="doc-callout-amber">
+            <strong style="color:#92400E;">ĐẠI HỘI III (9/1960) — ĐƯỜNG LỐI CHIẾN LƯỢC CHUNG (BẪY SỐ 1 CHƯƠNG II):</strong><br>
+            • Tiến hành đồng thời 2 chiến lược cách mạng (giương cao 2 ngọn cờ độc lập dân tộc &amp; CNXH — thể hiện tính <span class="hl-yellow">độc lập, tự chủ, sáng tạo</span>).<br>
+            • <strong>Miền Bắc (CM XHCN):</strong> Giữ vai trò <span class="hl-yellow">QUYẾT ĐỊNH NHẤT</span> đối với toàn bộ cách mạng Việt Nam.<br>
+            • <strong>Miền Nam (CM DTDCND):</strong> Giữ vai trò <span class="hl-yellow">QUYẾT ĐỊNH TRỰC TIẾP</span> đối với giải phóng miền Nam.<br>
+            • <strong>Chống "Chiến tranh đặc biệt" (1961–1965):</strong> Đưa vũ trang song song chính trị; đánh địch trên <span class="hl-yellow">3 vùng chiến lược</span> (đô thị, đồng bằng, rừng núi) bằng <span class="hl-yellow">3 mũi giáp công</span> (quân sự, chính trị, binh vận); phá sản quốc sách <span class="hl-yellow">"ấp chiến lược"</span>.
+        </div>
+
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Mốc chỉ đạo chống Mỹ (1965–1975)</th>
+                    <th style="width: 72%;">Nội dung trọng tâm PHẢI THUỘC</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 11 (3/1965)</span> &amp;<br><span class="hl-cyan">HNTW 12 (12/1965)</span><br><span class="txt-red">(7 trụ cột chống Mỹ)</span></td>
+                    <td>
+                        • Nhận định "Chiến tranh cục bộ": xâm lược thực dân mới, trong <span class="hl-yellow">thế thua và bị động</span>, đầy mâu thuẫn chiến lược.<br>
+                        • Quyết tâm đánh thắng Mỹ; bảo vệ miền Bắc, giải phóng miền Nam, hoàn thành CM DTDCND, thống nhất.<br>
+                        • Phương châm: Đánh lâu dài, dựa sức mình là chính, tập trung 2 miền tiến công lớn, <span class="hl-yellow">tranh thủ thời cơ giành thắng lợi quyết định trong thời gian tương đối ngắn trên chiến trường miền Nam</span>.<br>
+                        • Quan hệ 2 miền: <span class="hl-yellow">Miền Nam là tiền tuyến lớn, Miền Bắc là hậu phương lớn</span> (chuyển hướng XDKT thời chiến, chống chiến tranh phá hoại, chi viện cao nhất).
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 13 (1/1967)</span></td>
+                    <td>Mở <span class="hl-yellow">mặt trận ngoại giao</span>, kết hợp quân sự – chính trị – ngoại giao → dẫn tới đàm phán Pari.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 14 (1/1968)</span></td>
+                    <td>Mở <span class="hl-yellow">Tổng tiến công và nổi dậy Tết Mậu Thân 1968</span> để kéo Mỹ xuống thang chiến tranh.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">Hiệp định Pari (27/1/1973)</span> &amp; <span class="hl-cyan">HNTW 21 (7/1973)</span></td>
+                    <td>Mỹ rút hết quân (sau trận <em>Điện Biên Phủ trên không</em> 12/1972). HNTW 21 khẳng định con đường CM miền Nam <span class="hl-yellow">cơ bản vẫn là con đường cách mạng tiến công</span>.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HN Bộ Chính trị (cuối 1974 – đầu 1975)</span></td>
+                    <td>Quyết tâm giải phóng miền Nam trong <span class="hl-yellow">2 năm 1975–1976</span>; dự kiến <span class="hl-yellow">nếu thời cơ thuận lợi giải phóng ngay trong năm 1975</span> → Tây Nguyên → Huế–Đà Nẵng → Chiến dịch Hồ Chí Minh (<span class="hl-cyan">30/4/1975</span>).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- =================================================================
+             CHƯƠNG III: 1975 – NAY & TỔNG KẾT (7 TRỌNG TÂM)
+        ================================================================= -->
+        <div id="chuong-3" class="chapter-banner page-break-before">
+            <div style="font-size: 13px; color: #FDE047; font-weight: bold; letter-spacing: 1px;">CHƯƠNG III (1975 – NAY) &amp; TỔNG KẾT MÔN HỌC</div>
+            <div style="font-size: 17px; font-weight: bold; margin-top: 3px; text-transform: uppercase;">
+                ĐẢNG LÃNH ĐẠO CẢ NƯỚC QUÁ ĐỘ LÊN CHỦ NGHĨA XÃ HỘI VÀ TIẾN HÀNH CÔNG CUỘC ĐỔI MỚI
+            </div>
+        </div>
+
+        <div class="doc-section-title">III.1. BỐI CẢNH SAU 1975, THỐNG NHẤT NHÀ NƯỚC &amp; GIAI ĐOẠN 1976–1986</div>
+        <ul class="doc-list">
+            <li><strong>Bối cảnh &amp; Thống nhất Nhà nước (1975–1976):</strong> Hòa bình, thống nhất nhưng gánh chịu hậu quả 30 năm chiến tranh, kinh tế sản xuất nhỏ lạc hậu, bị bao vây cấm vận; <span class="txt-red">thách thức lớn nhất giai đoạn 1975–1979</span> là <span class="hl-yellow">chiến tranh bảo vệ Tổ quốc ở biên giới Tây Nam và phía Bắc</span>. <span class="hl-cyan">HNTW 24 khóa III (8/1975)</span> chủ trương thống nhất; <span class="hl-cyan">25/4/1976</span> Tổng tuyển cử; <span class="hl-cyan">Quốc hội khóa VI (24/6–3/7/1976)</span> đặt tên nước <span class="hl-yellow">Cộng hòa XHCN Việt Nam</span>, Thủ đô Hà Nội, đổi tên Sài Gòn – Gia Định thành <span class="hl-yellow">TP. Hồ Chí Minh</span>.</li>
+            <li><strong>Đại hội IV (<span class="hl-cyan">12/1976</span>):</strong> Đổi tên thành <span class="hl-yellow">Đảng Cộng sản Việt Nam</span>; đặc điểm lớn nhất: <span class="hl-yellow">sản xuất nhỏ tiến thẳng lên CNXH, bỏ qua giai đoạn phát triển TBCN</span>; 4 đặc trưng CNXH (<em>làm chủ tập thể, nền sản xuất lớn, văn hóa mới, con người mới XHCN</em>); CNH <span class="hl-yellow">ưu tiên phát triển công nghiệp nặng hợp lý trên cơ sở nông nghiệp &amp; CN nhẹ</span>. Cơ chế quản lý tập trung quan liêu bao cấp (4 đặc điểm: mệnh lệnh pháp lệnh, can thiệp sâu, coi nhẹ hàng hóa–tiền tệ, bộ máy cồng kềnh; <span class="hl-yellow">3 hình thức bao cấp: qua giá, tem phiếu, cấp phát vốn</span>).</li>
+            <li><strong>Bảo vệ biên giới Tổ quốc:</strong> Tây Nam: <span class="hl-cyan">26/12/1978</span> tổng tiến công → <span class="hl-cyan">7/1/1979</span> <span class="hl-yellow">giải phóng Phnôm Pênh, đánh đổ chế độ diệt chủng Pôn Pốt</span>. Phía Bắc: <span class="hl-cyan">17/2/1979</span> Trung Quốc huy động <span class="hl-yellow">&gt;60 vạn quân</span> đánh từ Lai Châu đến Quảng Ninh → <span class="hl-cyan">5/3/1979</span> Chủ tịch <span class="hl-yellow">Tôn Đức Thắng ra lệnh Tổng động viên toàn quốc</span> &amp; Trung Quốc tuyên bố rút quân.</li>
+            <li><strong>Đại hội V (<span class="hl-cyan">27–31/3/1982</span>):</strong> 2 nhiệm vụ chiến lược (<em>XD CNXH &amp; BV Tổ quốc XHCN</em>); thời kỳ quá độ gồm nhiều chặng đường; CNH chặng đường đầu <span class="hl-yellow">tập trung phát triển mạnh nông nghiệp, coi nông nghiệp là mặt trận hàng đầu</span>, phát triển hàng tiêu dùng, công nghiệp nặng có mức độ.</li>
+        </ul>
+
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Các bước đột phá kinh tế (1979–1986)</th>
+                    <th style="width: 72%;">Nội dung cốt lõi &amp; Nguyên nhân tất yếu phải Đổi mới</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 6 khóa IV (8/1979)</span><br><span class="txt-red" style="font-size:12px;">(Slide in 8/1978, chuẩn 8/1979)</span></td>
+                    <td>Đột phá đầu tiên trước ĐH V: <span class="hl-yellow">"Làm cho sản xuất bung ra"</span>, xóa trạm kiểm soát lưu thông. Tiếp đó <span class="hl-cyan">Chỉ thị 100 (1/1981)</span> (khoán sản phẩm đến nhóm, người lao động); <span class="hl-cyan">QĐ 25-CP</span> (tự chủ tài chính xí nghiệp) &amp; <span class="hl-cyan">26-CP</span> (lương khoán, thưởng).</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 6 &amp; 7 khóa V (1984)</span></td>
+                    <td><strong>Bước đột phá 1 khóa V:</strong> Thu mua nắm nguồn hàng, điều chỉnh giá – lương – tài chính, giữ vững nông nghiệp mặt trận hàng đầu.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HNTW 8 khóa V (6/1985)</span></td>
+                    <td><span class="txt-red">Bước đột phá thứ hai:</span> <span class="hl-yellow">Xóa bỏ cơ chế tập trung quan liêu bao cấp</span>; lấy <span class="hl-yellow">giá – lương – tiền</span> là khâu đột phá sang hạch toán kinh doanh XHCN.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">HN Bộ Chính trị khóa V (8/1986)</span></td>
+                    <td><span class="txt-red">Bước đột phá thứ ba (Quyết định):</span> <em>Kết luận đối với một số vấn đề về quan điểm kinh tế</em> → <span class="hl-yellow">quyết định trực tiếp sự ra đời đường lối Đổi mới</span>.</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="doc-callout-red">
+            <span class="txt-red">Hạn chế 1975–1986 &amp; Tính tất yếu Đổi mới:</span> Bệnh <span class="hl-yellow">chủ quan, duy ý chí, nóng vội</span>, duy trì quá lâu cơ chế bao cấp, sai lầm giá–lương–tiền 1985 → khủng hoảng KT–XH trầm trọng (<span class="txt-red">lạm phát 774,7% năm 1986</span>) → Đổi mới toàn diện là yêu cầu sống còn.
+        </div>
+
+        <div class="doc-section-title">III.2. TIẾN TRÌNH ĐỔI MỚI (ĐH VI → ĐH XIII): CNH–HĐH, KINH TẾ THỊ TRƯỜNG &amp; ĐỐI NGOẠI</div>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 17%;">Đại hội</th>
+                    <th style="width: 28%;">Công nghiệp hóa – Hiện đại hóa</th>
+                    <th style="width: 28%;">Kinh tế thị trường định hướng XHCN</th>
+                    <th style="width: 27%;">Đối ngoại &amp; Hội nhập quốc tế</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="hl-cyan">ĐH VI (12/1986)</span></td>
+                    <td>Khởi xướng Đổi mới; <span class="hl-yellow">3 chương trình KT lớn</span> (Lương thực–TP, Hàng tiêu dùng, Hàng xuất khẩu).</td>
+                    <td>Thừa nhận <span class="hl-yellow">KT hàng hóa nhiều thành phần</span>; <span class="hl-cyan">NQ 10 (Khoán 10, 4/1988)</span> giao đất lâu dài cho hộ nông dân.</td>
+                    <td><span class="hl-yellow">Thêm bạn, bớt thù</span> (<span class="hl-cyan">NQ 13 BCT – 5/1988</span>), phá bao vây cấm vận.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">ĐH VII (6/1991)</span><br>&amp; <span class="hl-cyan">HN giữa NK (1/1994)</span></td>
+                    <td>HN giữa NK <span class="txt-red">lần đầu</span> nêu <span class="hl-yellow">CNH gắn HĐH</span> &amp; <span class="hl-yellow">4 nguy cơ</span> (tụt hậu, chệch hướng, tham nhũng, diễn biến hòa bình).</td>
+                    <td>KT hàng hóa nhiều thành phần <span class="hl-yellow">theo định hướng XHCN</span>, vận hành theo cơ chế thị trường có quản lý Nhà nước.</td>
+                    <td>Đa phương hóa, đa dạng hóa: <span class="hl-yellow">Muốn là bạn</span> với tất cả các nước (TQ 11/1991, ASEAN 28/7/1995, Mỹ 11/7/1995).</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">ĐH VIII (6/1996)</span></td>
+                    <td>Ra khỏi khủng hoảng → <span class="hl-yellow">đẩy mạnh CNH, HĐH</span>; 6 quan điểm (<span class="hl-yellow">KHCN là động lực</span>, con người là yếu tố cơ bản).</td>
+                    <td><span class="hl-yellow">Sản xuất hàng hóa không đối lập với CNXH</span>.</td>
+                    <td>Đẩy nhanh hội nhập kinh tế khu vực và thế giới.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">ĐH IX (4/2001)</span></td>
+                    <td>CNH, HĐH <span class="hl-yellow">gắn kinh tế tri thức</span>.</td>
+                    <td><span class="txt-red">Lần đầu định danh:</span> <span class="hl-yellow">KTTT định hướng XHCN</span>; nhất quán lâu dài KT hàng hóa nhiều thành phần; phân phối chủ yếu theo <span class="hl-yellow">kết quả lao động &amp; hiệu quả KT</span>; lợi ích GCCN thống nhất <span class="hl-yellow">toàn dân tộc</span>.</td>
+                    <td><span class="hl-yellow">Sẵn sàng là bạn, là đối tác tin cậy</span>; chủ động hội nhập KTQT.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">ĐH X (4/2006)</span></td>
+                    <td>Tiếp tục gắn kinh tế tri thức, sớm ra khỏi kém phát triển.</td>
+                    <td>Làm rõ 4 tiêu chí định hướng XHCN; <span class="hl-yellow">cho phép đảng viên làm KT tư nhân</span>.</td>
+                    <td>Chủ động, tích cực hội nhập KTQT (<span class="hl-cyan">WTO 1/2007</span>).</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">ĐH XI (1/2011)</span><br>&amp; <span class="hl-cyan">ĐH XII (1/2016)</span></td>
+                    <td>Đổi mới mô hình tăng trưởng, tái cơ cấu kinh tế, bảo vệ môi trường.</td>
+                    <td><span class="hl-yellow">KT nhà nước chủ đạo</span>; ĐH XII khẳng định <span class="hl-yellow">KT tư nhân là một động lực quan trọng</span>.</td>
+                    <td>ĐH XI nâng lên <span class="hl-yellow">hội nhập quốc tế toàn diện</span>: <span class="hl-yellow">là bạn, đối tác tin cậy và thành viên có trách nhiệm</span>.</td>
+                </tr>
+                <tr>
+                    <td><span class="hl-cyan">ĐH XIII (1/2021)</span></td>
+                    <td>Nền tảng <span class="hl-yellow">KHCN, đổi mới sáng tạo, chuyển đổi số</span>.<br>• <span class="hl-cyan">2025:</span> CN theo hướng hiện đại.<br>• <span class="hl-cyan">2030:</span> <span class="hl-yellow">CN hiện đại, thu nhập TB cao</span>.<br>• <span class="hl-cyan">2045:</span> <span class="hl-yellow">Nước phát triển, thu nhập cao</span>.</td>
+                    <td>Hoàn thiện thể chế KTTT hiện đại, hội nhập (4 khu vực bình đẳng); phát triển lên <span class="hl-yellow">10 mối quan hệ lớn</span>.</td>
+                    <td>Lợi ích quốc gia–dân tộc cao nhất; hội nhập trên cơ sở <span class="hl-yellow">giữ vững độc lập, tự chủ, tự lực, tự cường</span>; <span class="hl-yellow">3 trụ cột</span> (Đảng, Nhà nước, nhân dân).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="doc-section-title">III.3. MÔ HÌNH CNXH (CƯƠNG LĨNH 1991 VS 2011) &amp; TỔNG KẾT GẦN 100 NĂM LÃNH ĐẠO</div>
+        <ul class="doc-list">
+            <li><strong>Nền tảng tư tưởng (<span class="hl-cyan">ĐH VII – 6/1991</span>):</strong> Lần đầu khẳng định lấy <span class="hl-yellow">Chủ nghĩa Mác – Lênin và Tư tưởng Hồ Chí Minh</span> làm nền tảng tư tưởng, kim chỉ nam cho hành động.</li>
+        </ul>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 24%;">Tiêu chí đối chiếu</th>
+                    <th style="width: 36%;">Cương lĩnh 1991 (ĐH VII)</th>
+                    <th style="width: 40%;">Cương lĩnh bổ sung, phát triển 2011 (ĐH XI)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Quy mô</strong></td>
+                    <td><span class="hl-yellow">6 đặc trưng</span>, <span class="hl-yellow">7 phương hướng</span>.</td>
+                    <td><span class="hl-yellow">8 đặc trưng</span>, <span class="hl-yellow">8 phương hướng</span>, <span class="hl-yellow">8 mối quan hệ lớn</span>.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">2 Đặc trưng MỚI</span></td>
+                    <td>Chưa có.</td>
+                    <td>• ĐT 1: <span class="hl-yellow">Dân giàu, nước mạnh, dân chủ, công bằng, văn minh</span> (<span class="txt-red">dân chủ trước công bằng</span>).<br>• ĐT 7: <span class="hl-yellow">Nhà nước pháp quyền XHCN của nhân dân, do nhân dân, vì nhân dân do ĐCS lãnh đạo</span>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Chủ thể &amp; Kinh tế</strong></td>
+                    <td>Do <strong>nhân dân lao động</strong> làm chủ; <span class="txt-red">chế độ công hữu về các TLSX chủ yếu</span>.</td>
+                    <td>Do <span class="hl-yellow">nhân dân</span> làm chủ; <span class="hl-yellow">quan hệ sản xuất tiến bộ phù hợp</span>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Văn hóa – Con người &amp; Quốc tế</strong></td>
+                    <td>Văn hóa tiên tiến, đậm đà bản sắc dân tộc; hữu nghị với <em>nhân dân</em> các nước.</td>
+                    <td>Văn hóa tiên tiến, đậm đà bản sắc dân tộc; con người ấm no, tự do, hạnh phúc, <span class="hl-yellow">có điều kiện phát triển toàn diện</span>; bình đẳng, đoàn kết, <span class="hl-yellow">tôn trọng</span>; hữu nghị với <em>các nước</em>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="doc-summary-box">
+            <div style="font-weight: bold; color: #032B91; margin-bottom: 5px; text-transform: uppercase;">
+                3 THẮNG LỢI VĨ ĐẠI &amp; 5 BÀI HỌC KINH NGHIỆM LỚN GẦN 100 NĂM LÃNH ĐẠO CỦA ĐẢNG
+            </div>
+            <div style="margin-bottom: 6px;">
+                <strong>3 thắng lợi vĩ đại:</strong> (1) <span class="hl-yellow">Cách mạng Tháng Tám 1945</span>; (2) <span class="hl-yellow">Các cuộc kháng chiến GPDT, bảo vệ Tổ quốc</span>; (3) <span class="hl-yellow">Sự nghiệp Đổi mới từ 1986 đến nay</span>.
+            </div>
+            <ol style="margin: 0 0 0 20px; padding: 0;">
+                <li><span class="hl-yellow">Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội</span> (sợi chỉ đỏ xuyên suốt).</li>
+                <li><span class="hl-yellow">Sự nghiệp cách mạng là của nhân dân, do nhân dân và vì nhân dân</span> ("dân là gốc").</li>
+                <li><span class="hl-yellow">Không ngừng củng cố, tăng cường đoàn kết</span> (toàn Đảng, toàn dân, dân tộc, quốc tế).</li>
+                <li><span class="hl-yellow">Kết hợp sức mạnh dân tộc với sức mạnh thời đại</span>, trong nước với quốc tế.</li>
+                <li><span class="hl-yellow">Sự lãnh đạo đúng đắn của Đảng là nhân tố hàng đầu quyết định thắng lợi</span> của CMVN.</li>
+            </ol>
+        </div>
+
+        <!-- =================================================================
+             BẢNG RÀ SOÁT CẤP TỐC: TỔNG HỢP BẪY TRẮC NGHIỆM CẢ 3 CHƯƠNG
+        ================================================================= -->
+        <div id="bang-bay-tong-hop" class="doc-section-title" style="background-color: #B91C1C; margin-top: 26px;">
+            ⚡ TỔNG HỢP CẤP TỐC: 10 CẶP BẪY TRẮC NGHIỆM DỄ NHẦM NHẤT CẢ 3 CHƯƠNG (SP1039)
+        </div>
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Cặp dễ nhầm lẫn</th>
+                    <th style="width: 72%;">Ghi nhớ CHÍNH XÁC trước khi vào phòng thi 50 phút</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="txt-red">1. Tên gọi của Đảng</span></td>
+                    <td><span class="hl-cyan">2/1930</span> ĐCS Việt Nam → <span class="hl-cyan">10/1930</span> ĐCS Đông Dương → <span class="hl-cyan">11/1945</span> rút vào bí mật → <span class="hl-cyan">2/1951</span> Đảng Lao động VN → <span class="hl-cyan">12/1976</span> ĐCS Việt Nam.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">2. NAQ 7/1920 vs 12/1920</span></td>
+                    <td><span class="hl-cyan">7/1920</span> (Luận cương Lênin): Tìm ra đường cứu nước vô sản (<strong>mở đường giải quyết khủng hoảng</strong>) • <span class="hl-cyan">12/1920</span> (ĐH Tua): Trở thành người cộng sản đầu tiên.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">3. Mô hình Nhà nước (30–41)</span></td>
+                    <td><span class="hl-cyan">2/1930</span>: Chính phủ công nông binh → <span class="hl-cyan">11/1939 (TW 6)</span>: CHDC toàn Đông Dương → <span class="hl-cyan">5/1941 (TW 8)</span>: Nước VNDCCH.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">4. Chuyển hướng 1939–1941</span></td>
+                    <td>Mở đầu: <span class="hl-cyan">HNTW 6 (11/1939)</span> • Hoàn chỉnh: <span class="hl-cyan">HNTW 8 (5/1941)</span>.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">5. Kẻ thù chính qua các mốc</span></td>
+                    <td><span class="hl-cyan">1936–1939</span>: Phản động thuộc địa &amp; tay sai • <span class="hl-cyan">12/3/1945</span>: Duy nhất <strong>Phát xít Nhật</strong> • <span class="hl-cyan">25/11/1945</span>: <strong>Thực dân Pháp</strong> • <span class="hl-cyan">17/7/1954</span>: <strong>Đế quốc Mỹ</strong>.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">6. Vai trò 2 miền (ĐH III)</span></td>
+                    <td>Miền Bắc (CM XHCN): <span class="hl-yellow">Quyết định NHẤT</span> • Miền Nam (CM DTDCND): <span class="hl-yellow">Quyết định TRỰC TIẾP</span>.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">7. Chuỗi HNTW 13 → 14 → 21</span></td>
+                    <td><span class="hl-cyan">TW 13 (1967)</span>: Mặt trận ngoại giao • <span class="hl-cyan">TW 14 (1968)</span>: Mậu Thân • <span class="hl-cyan">TW 21 (1973)</span>: Sau Pari vẫn là CM tiến công.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">8. Công nghiệp hóa (IV→VIII)</span></td>
+                    <td><span class="hl-cyan">ĐH IV (1976)</span>: Ưu tiên CN nặng • <span class="hl-cyan">ĐH V (1982)</span>: Nông nghiệp mặt trận hàng đầu • <span class="hl-cyan">1/1994</span>: Lần đầu CNH gắn HĐH • <span class="hl-cyan">ĐH VIII (1996)</span>: Đẩy mạnh CNH, HĐH.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">9. Khẩu hiệu Đối ngoại</span></td>
+                    <td><span class="hl-cyan">ĐH VII (1991)</span>: Muốn là bạn → <span class="hl-cyan">ĐH IX (2001)</span>: Sẵn sàng là bạn, đối tác tin cậy → <span class="hl-cyan">ĐH XI (2011)</span>: Là bạn, đối tác tin cậy và thành viên có trách nhiệm.</td>
+                </tr>
+                <tr>
+                    <td><span class="txt-red">10. Cương lĩnh 1991 vs 2011</span></td>
+                    <td><span class="hl-cyan">1991</span>: 6 ĐT / 7 PH / công hữu TLSX chủ yếu • <span class="hl-cyan">2011</span>: 8 ĐT / 8 PH / QHSX tiến bộ phù hợp / thêm <em>Dân giàu... dân chủ trước công bằng</em> &amp; <em>Nhà nước pháp quyền XHCN</em>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </main>
+
+    <script>
+        const exportContainer = document.getElementById('word-export-content');
+        const originalHTML = exportContainer.innerHTML;
+
+        function showToast(msg) {
+            const bar = document.getElementById('toast-bar');
+            bar.textContent = msg;
+            bar.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => bar.classList.add('hidden'), 3400);
+        }
+
+        // Tìm kiếm & đánh dấu từ khóa trực tiếp (không làm hỏng HTML gốc khi xuất Word)
+        function clearSearchMarks() {
+            exportContainer.innerHTML = originalHTML;
+            document.getElementById('search-count').classList.add('hidden');
+            document.getElementById('btn-clear-search').classList.add('hidden');
+        }
+
+        function runSearch(keyword) {
+            const q = keyword.trim();
+            exportContainer.innerHTML = originalHTML;
+            const countEl = document.getElementById('search-count');
+            const clearBtn = document.getElementById('btn-clear-search');
+            if (q.length < 2) {
+                countEl.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+            const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escaped, 'gi');
+            let hits = 0;
+
+            const walker = document.createTreeWalker(exportContainer, NodeFilter.SHOW_TEXT, null);
+            const textNodes = [];
+            while (walker.nextNode()) {
+                if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
+            }
+            textNodes.forEach(node => {
+                if (!regex.test(node.nodeValue)) return;
+                regex.lastIndex = 0;
+                const frag = document.createDocumentFragment();
+                let lastIdx = 0;
+                let m;
+                while ((m = regex.exec(node.nodeValue)) !== null) {
+                    if (m.index > lastIdx) frag.appendChild(document.createTextNode(node.nodeValue.slice(lastIdx, m.index)));
+                    const mark = document.createElement('mark');
+                    mark.className = 'search-hit';
+                    mark.textContent = m[0];
+                    frag.appendChild(mark);
+                    hits++;
+                    lastIdx = regex.lastIndex;
+                }
+                if (lastIdx < node.nodeValue.length) frag.appendChild(document.createTextNode(node.nodeValue.slice(lastIdx)));
+                node.parentNode.replaceChild(frag, node);
+            });
+
+            countEl.textContent = `${hits} kết quả`;
+            countEl.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+            const firstHit = exportContainer.querySelector('mark.search-hit');
+            if (firstHit) firstHit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        let searchTimer = null;
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => runSearch(e.target.value), 220);
+        });
+        document.getElementById('btn-clear-search').addEventListener('click', () => {
+            document.getElementById('search-input').value = '';
+            clearSearchMarks();
+        });
+
+        // Tạo gói HTML chuẩn Microsoft Word (luôn dùng originalHTML sạch, không dính thẻ tìm kiếm)
+        function buildWordDocument() {
+            return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>He_Thong_Ly_Thuyet_Tron_Bo_3_Chuong_SP1039</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page { size: 21cm 29.7cm; margin: 1.7cm 1.6cm 1.7cm 1.7cm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.38; color: #111827; }
+  .doc-banner { background-color: #032B91; color: #FFFFFF; padding: 14px 18px; text-align: center; margin-bottom: 14px; border-bottom: 3pt solid #FDE047; }
+  .chapter-banner { background-color: #032B91; color: #FFFFFF; padding: 10px 14px; text-align: center; margin-top: 16px; margin-bottom: 12px; border-bottom: 3pt solid #FDE047; }
+  .page-break-before { page-break-before: always; }
+  .doc-legend { background-color: #F0F7FF; border: 1.5pt solid #032B91; padding: 9px 13px; margin-bottom: 14px; }
+  .doc-section-title { background-color: #146CB8; color: #FFFFFF; font-weight: bold; font-size: 12pt; padding: 5px 10px; margin-top: 14px; margin-bottom: 8px; text-transform: uppercase; }
+  .doc-h3 { color: #032B91; font-weight: bold; font-size: 11.5pt; margin-top: 10px; margin-bottom: 4px; border-bottom: 1pt solid #CBD5E1; }
+  .doc-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; font-size: 11pt; }
+  .doc-table th { background-color: #EBF4FC; color: #032B91; font-weight: bold; text-align: left; padding: 6px 8px; border: 1pt solid #64748B; }
+  .doc-table td { padding: 6px 8px; border: 1pt solid #64748B; vertical-align: top; }
+  .doc-callout-red { background-color: #FEF2F2; border: 1.5pt solid #DC2626; padding: 8px 12px; margin: 8px 0; }
+  .doc-callout-amber { background-color: #FFFBEB; border: 1.5pt solid #D97706; padding: 8px 12px; margin: 8px 0; }
+  .doc-callout-green { background-color: #F0FDF4; border: 1.5pt solid #16A34A; padding: 8px 12px; margin: 8px 0; }
+  .doc-summary-box { background-color: #EBF4FC; border: 1.5pt solid #032B91; padding: 9px 12px; margin: 8px 0; }
+  .hl-yellow { background-color: #FFFF00; mso-highlight: yellow; font-weight: bold; }
+  .hl-cyan { background-color: #CCFFFF; mso-highlight: turquoise; color: #0F5132; font-weight: bold; }
+  .txt-red { color: #C00000; font-weight: bold; }
+  .doc-list { margin: 4px 0 8px 20px; }
+  .doc-list li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+${originalHTML}
+</body>
+</html>`;
+        }
+
+        document.getElementById('btn-download-word').addEventListener('click', () => {
+            const docHtml = buildWordDocument();
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'He_Thong_Ly_Thuyet_Tron_Bo_3_Chuong_SP1039.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Đang tải file Word trọn bộ 3 chương: He_Thong_Ly_Thuyet_Tron_Bo_3_Chuong_SP1039.doc');
+        });
+
+        document.getElementById('btn-copy-word').addEventListener('click', async () => {
+            const docHtml = buildWordDocument();
+            const plain = exportContainer.innerText;
+            try {
+                if (navigator.clipboard && window.ClipboardItem) {
+                    const item = new ClipboardItem({
+                        'text/html': new Blob([docHtml], { type: 'text/html' }),
+                        'text/plain': new Blob([plain], { type: 'text/plain' })
+                    });
+                    await navigator.clipboard.write([item]);
+                    showToast('Đã sao chép trọn bộ 3 chương! Mở Microsoft Word và bấm Ctrl + V để dán nguyên bảng & màu highlight.');
+                    return;
+                }
+            } catch (e) {}
+            const range = document.createRange();
+            range.selectNodeContents(exportContainer);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            document.execCommand('copy');
+            sel.removeAllRanges();
+            showToast('Đã sao chép nội dung! Mở Word và nhấn Ctrl + V để dán.');
+        });
+
+        document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+    </script>
+</body>
+</html>
